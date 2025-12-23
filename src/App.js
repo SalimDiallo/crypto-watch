@@ -3,11 +3,13 @@ import React, { useEffect, useState } from 'react';
 import Header from './components/Header';
 import ChartsSection from './components/ChartsSection';
 import Table from './components/Table';
+import CoinDetail from './components/CoinDetail';
 
 const App = () => {
   const [dataCoin, setDataCoin] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [globalData, setGlobalData] = useState(null);
+  const [selectedCoin, setSelectedCoin] = useState(null);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -34,11 +36,30 @@ const App = () => {
     return () => clearInterval(interval);
   }, []);
 
+  const handleCoinClick = (coinId) => {
+    setSelectedCoin(coinId);
+    window.scrollTo(0, 0);
+  };
+
+  const handleBack = () => {
+    setSelectedCoin(null);
+  };
+
+  // Show coin detail page
+  if (selectedCoin) {
+    return (
+      <div className="app-container">
+        <CoinDetail coinId={selectedCoin} onBack={handleBack} />
+      </div>
+    );
+  }
+
+  // Show main dashboard
   return (
     <div className="app-container">
       <Header globalData={globalData} isLoading={isLoading} />
       <ChartsSection data={dataCoin} isLoading={isLoading} />
-      <Table dataCoin={dataCoin} isLoading={isLoading} />
+      <Table dataCoin={dataCoin} isLoading={isLoading} onCoinClick={handleCoinClick} />
     </div>
   );
 };

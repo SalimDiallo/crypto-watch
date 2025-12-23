@@ -2,7 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { LineChart, Line, ResponsiveContainer } from 'recharts';
 import { Star, Search } from 'lucide-react';
 
-const Table = ({ dataCoin, isLoading }) => {
+const Table = ({ dataCoin, isLoading, onCoinClick }) => {
   const [displayCount, setDisplayCount] = useState(50);
   const [searchQuery, setSearchQuery] = useState('');
   const [favorites, setFavorites] = useState([]);
@@ -186,12 +186,13 @@ const Table = ({ dataCoin, isLoading }) => {
               <div 
                 key={coin.id} 
                 className="table-row"
-                style={{ animationDelay: `${index * 20}ms` }}
+                style={{ animationDelay: `${index * 20}ms`, cursor: 'pointer' }}
+                onClick={() => onCoinClick && onCoinClick(coin.id)}
               >
                 <div className="td">
                   <button 
                     className={`favorite-btn ${favorites.includes(coin.id) ? 'active' : ''}`}
-                    onClick={() => toggleFavorite(coin.id)}
+                    onClick={(e) => { e.stopPropagation(); toggleFavorite(coin.id); }}
                   >
                     <Star size={16} fill={favorites.includes(coin.id) ? 'currentColor' : 'none'} />
                   </button>
