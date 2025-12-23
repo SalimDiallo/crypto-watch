@@ -1,0 +1,139 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap");
+
+// Typography - Finance/Trading Style
+$font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+$font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+// Minimal Color Palette - Sober Design
+$bg-primary: #0a0a0f;
+$bg-secondary: #111118;
+$bg-card: #16161f;
+$bg-card-hover: #1c1c27;
+
+$text-primary: #e4e4e7;
+$text-secondary: #a1a1aa;
+$text-muted: #71717a;
+
+$accent: #3b82f6;
+$success: #22c55e;
+$danger: #ef4444;
+$warning: #f59e0b;
+
+$border: rgba(255, 255, 255, 0.06);
+$border-hover: rgba(255, 255, 255, 0.12);
+
+$shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+$shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+
+// Legacy exports
+$color1: $accent;
+$green2: $success;
+$green1: #4ade80;
+$red1: #f87171;
+$red2: $danger;
+$white1: $text-primary;
+$white2: $text-secondary;
+$black1: $bg-secondary;
+$black2: $bg-primary;
+
+:export {
+  color1: $accent;
+  green2: $success;
+  green1: #4ade80;
+  red1: #f87171;
+  red2: $danger;
+  white1: $text-primary;
+  black1: $bg-secondary;
+  black2: $bg-primary;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: $bg-primary;
+  font-family: $font-display;
+  color: $text-primary;
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.01em;
+}
+
+// Monospace for numerical data (trading terminal style)
+.mono, 
+[data-mono="true"],
+.price,
+.percent,
+.stat-value,
+.market-cap,
+.volume {
+  font-family: $font-mono;
+  letter-spacing: -0.02em;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: $bg-secondary;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $text-muted;
+  border-radius: 3px;
+  
+  &:hover {
+    background: $text-secondary;
+  }
+}
+
+li {
+  list-style: none;
+}
+
+a, a:visited {
+  text-decoration: none;
+  color: $accent;
+  
+  &:hover {
+    color: lighten($accent, 10%);
+  }
+}
+
+label {
+  user-select: none;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, $bg-card 25%, $bg-card-hover 50%, $bg-card 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 4px;
+}
+
+.percent-change-container {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 500;
+  font-size: 0.875rem;
+}

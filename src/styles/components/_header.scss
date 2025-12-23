@@ -1,0 +1,207 @@
+.app-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.header {
+  padding: 20px 0;
+  border-bottom: 1px solid $border;
+  margin-bottom: 24px;
+  
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  
+  .logo-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: $accent;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      
+      svg {
+        color: white;
+      }
+    }
+    
+    .logo-text {
+      h1 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: $text-primary;
+        letter-spacing: -0.5px;
+      }
+      
+      .tagline {
+        font-size: 0.75rem;
+        color: $text-muted;
+      }
+    }
+  }
+  
+  .market-stats {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 10px 16px;
+      background: $bg-card;
+      border-radius: 8px;
+      border: 1px solid $border;
+      min-width: 120px;
+      
+      .stat-label {
+        font-size: 0.7rem;
+        color: $text-muted;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+      }
+      
+      .stat-value {
+        font-size: 1rem;
+        font-weight: 600;
+        color: $text-primary;
+        font-variant-numeric: tabular-nums;
+        
+        &.positive {
+          color: $success;
+        }
+        
+        &.negative {
+          color: $danger;
+        }
+      }
+    }
+  }
+}
+
+.charts-section {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin-bottom: 24px;
+  
+  .chart-card {
+    background: $bg-card;
+    border-radius: 12px;
+    border: 1px solid $border;
+    padding: 20px;
+    
+    .chart-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      
+      h3 {
+        font-size: 1rem;
+        font-weight: 600;
+        color: $text-primary;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        
+        .icon {
+          color: $text-muted;
+        }
+      }
+      
+      .chart-controls {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      
+      .time-filters {
+        display: flex;
+        gap: 2px;
+        background: $bg-secondary;
+        padding: 3px;
+        border-radius: 6px;
+        
+        button {
+          padding: 5px 12px;
+          border: none;
+          background: transparent;
+          color: $text-muted;
+          font-size: 0.75rem;
+          font-weight: 500;
+          border-radius: 4px;
+          cursor: pointer;
+          transition: all 0.15s;
+          
+          &:hover {
+            color: $text-primary;
+          }
+          
+          &.active {
+            background: $bg-card;
+            color: $text-primary;
+          }
+        }
+      }
+    }
+    
+    .chart-content {
+      height: 400px;
+      position: relative;
+    }
+  }
+}
+
+// Global chart (Treemap)
+.global-chart {
+  background: $bg-card;
+  border-radius: 8px;
+  border: 1px solid $border;
+  overflow: hidden;
+  
+  .custom-tooltip {
+    background: $bg-secondary;
+    border: 1px solid $border;
+    border-radius: 6px;
+    padding: 8px 12px;
+    
+    .label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: $text-primary;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 16px 0;
+    
+    .header-top {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    
+    .market-stats {
+      width: 100%;
+      
+      .stat-item {
+        flex: 1;
+        min-width: 100px;
+      }
+    }
+  }
+}

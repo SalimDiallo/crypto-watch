@@ -1,0 +1,322 @@
+.table-section {
+  margin-top: 24px;
+  padding-bottom: 40px;
+}
+
+.table-header-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 12px;
+  
+  .section-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: $text-primary;
+  }
+  
+  .range-control {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: $bg-card;
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1px solid $border;
+    
+    label {
+      font-size: 0.8rem;
+      color: $text-muted;
+    }
+    
+    .range-input-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      
+      input[type="text"] {
+        width: 50px;
+        padding: 6px 10px;
+        background: $bg-secondary;
+        border: 1px solid $border;
+        border-radius: 6px;
+        color: $text-primary;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-align: center;
+        
+        &:focus {
+          outline: none;
+          border-color: $accent;
+        }
+      }
+      
+      input[type="range"] {
+        appearance: none;
+        width: 120px;
+        height: 4px;
+        background: $bg-secondary;
+        border-radius: 2px;
+        cursor: pointer;
+        
+        &::-webkit-slider-thumb {
+          appearance: none;
+          width: 14px;
+          height: 14px;
+          background: $accent;
+          border-radius: 50%;
+          cursor: grab;
+          
+          &:active {
+            cursor: grabbing;
+          }
+        }
+      }
+    }
+  }
+}
+
+.crypto-table {
+  background: $bg-card;
+  border-radius: 10px;
+  border: 1px solid $border;
+  overflow: hidden;
+  
+  .table-head {
+    display: grid;
+    grid-template-columns: 50px 1fr 100px 120px 90px 70px 70px 70px 70px 70px 80px;
+    gap: 4px;
+    padding: 12px 16px;
+    background: $bg-secondary;
+    border-bottom: 1px solid $border;
+    
+    @media (max-width: 1200px) {
+      grid-template-columns: 45px 1fr 90px 100px repeat(4, 60px);
+    }
+    
+    @media (max-width: 900px) {
+      grid-template-columns: 40px 1fr 80px 70px repeat(2, 55px);
+    }
+    
+    .th {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: $text-muted;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      
+      &:first-child,
+      &:nth-child(2) {
+        justify-content: flex-start;
+      }
+      
+      &.hide-mobile {
+        @media (max-width: 900px) {
+          display: none;
+        }
+      }
+      
+      &.hide-tablet {
+        @media (max-width: 1200px) {
+          display: none;
+        }
+      }
+    }
+  }
+  
+  .table-body {
+    max-height: 550px;
+    overflow-y: auto;
+  }
+}
+
+.table-row {
+  display: grid;
+  grid-template-columns: 50px 1fr 100px 120px 90px 70px 70px 70px 70px 70px 80px;
+  gap: 4px;
+  padding: 10px 16px;
+  border-bottom: 1px solid $border;
+  transition: background 0.15s;
+  animation: fadeIn 0.2s ease forwards;
+  
+  @media (max-width: 1200px) {
+    grid-template-columns: 45px 1fr 90px 100px repeat(4, 60px);
+  }
+  
+  @media (max-width: 900px) {
+    grid-template-columns: 40px 1fr 80px 70px repeat(2, 55px);
+  }
+  
+  &:hover {
+    background: $bg-card-hover;
+  }
+  
+  &:last-child {
+    border-bottom: none;
+  }
+  
+  .td {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    font-size: 0.85rem;
+    color: $text-primary;
+    
+    &:first-child,
+    &:nth-child(2) {
+      justify-content: flex-start;
+    }
+    
+    &.hide-mobile {
+      @media (max-width: 900px) {
+        display: none;
+      }
+    }
+    
+    &.hide-tablet {
+      @media (max-width: 1200px) {
+        display: none;
+      }
+    }
+  }
+  
+  .rank {
+    font-weight: 500;
+    color: $text-muted;
+    font-size: 0.8rem;
+    margin-left: 6px;
+  }
+  
+  .coin-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    
+    .coin-icon {
+      width: 28px;
+      height: 28px;
+      
+      img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+      }
+    }
+    
+    .coin-details {
+      display: flex;
+      flex-direction: column;
+      
+      .coin-name {
+        font-weight: 500;
+        color: $text-primary;
+        font-size: 0.85rem;
+      }
+      
+      .coin-symbol {
+        color: $text-muted;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+      }
+    }
+  }
+  
+  .price {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  
+  .market-cap,
+  .volume {
+    color: $text-secondary;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.8rem;
+  }
+  
+  .percent {
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.8rem;
+    
+    &.positive {
+      color: $success;
+    }
+    
+    &.negative {
+      color: $danger;
+    }
+    
+    &.neutral {
+      color: $text-muted;
+    }
+  }
+  
+  .mini-chart {
+    width: 70px;
+    height: 28px;
+  }
+}
+
+.favorite-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $text-muted;
+  transition: color 0.15s;
+  
+  &:hover {
+    color: #f59e0b;
+  }
+  
+  &.active {
+    color: #f59e0b;
+  }
+}
+
+.loading-row {
+  display: grid;
+  grid-template-columns: 50px 1fr 100px 120px 90px 70px 70px 70px 70px 70px 80px;
+  gap: 4px;
+  padding: 12px 16px;
+  border-bottom: 1px solid $border;
+  
+  .skeleton-cell {
+    height: 20px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, $bg-card 25%, $bg-card-hover 50%, $bg-card 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  
+  .empty-icon {
+    font-size: 3rem;
+    margin-bottom: 12px;
+    opacity: 0.4;
+  }
+  
+  h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: $text-primary;
+    margin-bottom: 6px;
+  }
+  
+  p {
+    color: $text-muted;
+    font-size: 0.85rem;
+  }
+}
